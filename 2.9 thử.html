@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A80 - Header Video</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+    }
+    header {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    audio {
+      display: none;
+    }
+  .play-button {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    background: white;
+    color: #b30000;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.8);
+    animation: pulse 1.5s infinite, glow 2s infinite alternate;
+    transition: transform 0.2s ease;
+  }
+
+  .play-button:hover {
+    transform: translateX(-50%) scale(1.1);
+  }
+
+  /* Hiệu ứng nhịp tim */
+  @keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+
+  /* Hiệu ứng ánh sáng */
+  @keyframes glow {
+    from { box-shadow: 0 0 10px rgba(255, 77, 77, 0.8); }
+    to { box-shadow: 0 0 25px rgba(255, 0, 0, 1); }
+  }
+    /* Ẩn album ban đầu */
+    #album {
+      display: none;
+      padding: 20px;
+    }
+    .photo-card {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .photo {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .caption {
+      margin-top: 10px;
+      font-style: italic;
+      color: #444;
+    }
+
+#album {
+  display: none;
+  padding: 0;       /* Bỏ padding */
+  margin: 0;        /* Bỏ margin */
+}
+
+.album-video {
+  width: 100%;
+  height: 110vh;    /* Full màn hình giống header */
+  object-fit: cover; /* Phủ kín không bị méo */
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.a80 {
+  display: block;
+  max-width: 300px;   /* tùy chỉnh kích thước nhỏ lại */
+  margin: 20px auto;  /* căn giữa */
+  box-shadow: none;   /* bỏ bóng */
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <video autoplay muted loop>
+      <source src="clip banner.mp4" type="video/mp4" />
+    </video>
+    <button class="play-button" onclick="playMusic()">THƯ GỬI ĐỒNG CHÍ NGUYỄN HỮU CƯỜNG</button>
+  </header>
+  <div class="container album" id="album">
+<video autoplay muted class="album-video">
+  <source src="NHC292025(1).mp4" type="video/mp4" />
+</video>
+
+<img src="a80(1).jpg" class="photo a80" />
+<video autoplay muted class="album-video">
+  <source src="NHC-01.mp4" type="video/mp4" />
+</video>
+    
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="phepmau.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function playMusic() {
+      var audio = document.getElementById('bgMusic');
+      var button = document.querySelector('.play-button');
+      var album = document.getElementById('album');
+
+      audio.play();
+      button.style.display = 'none'; // Ẩn nút
+      album.style.display = 'block'; // Hiện album
+    }
+  </script>
+</body>
+</html>
